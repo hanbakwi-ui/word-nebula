@@ -1,17 +1,30 @@
 # 단어 성운
 
-한국어 단어 5,537개를 뜻이 가까운 것끼리 모아 놓은 3차원 지도입니다. 단어를 누르면 나머지 5,536개가 직선으로 이어지고, 뜻이 가까울수록 선이 짧습니다.
+한국어 단어 5,537개를 네 가지 기준으로 따로 배치한 3차원 지도입니다. 단어 하나가 별 하나이고, 색은 사전의 의미 범주입니다. 단어 두 개를 넣으면 그 사이를 이어 별자리를 만듭니다.
+
+<https://hanbakwi-ui.github.io/word-nebula/> (비밀번호는 인스타그램 영상에 있습니다)
+
+## 네 가지 기준
+
+- 쓰임: 인터넷 글에서 비슷한 자리에 쓰이는 말끼리 가깝습니다. 의미, 통사, 형태가 함께 섞인 값입니다.
+- 의미: 사전의 의미 범주가 같으면 한 덩어리입니다.
+- 통사: 문장에서 하는 역할이 같으면 한 덩어리입니다. 동사와 형용사는 사전의 문형으로 나눴습니다.
+- 형태: 같은 형태소를 나눠 가진 말끼리 가깝습니다.
 
 ## 출처
 
-- 단어와 뜻 구분: 국립국어원(당시 국립국어연구원), 「한국어 학습용 어휘 목록」, 2003. 공공누리 제1유형(출처표시). <https://www.korean.go.kr/front_eng/down/down_02V.do?etc_seq=70>
-- 뜻의 거리: fastText 한국어 단어 벡터, CC BY-SA 3.0. E. Grave, P. Bojanowski, P. Gupta, A. Joulin, T. Mikolov, "Learning Word Vectors for 157 Languages", LREC 2018. <https://fasttext.cc/docs/en/crawl-vectors.html>
-- 관계, 뜻마다 붙인 관련 단어, 단어 무리: AI(Claude)가 정했습니다. 사전이나 연구 자료가 아닙니다.
+- 의미 범주, 문형, 용례, 한자, 비슷한말과 반대말: 국립국어원, 「한국어기초사전」, 2026년 12월 19일 자. CC BY-SA 2.0 KR. <https://krdict.korean.go.kr>
+- 단어 목록: 국립국어원(당시 국립국어연구원), 「한국어 학습용 어휘 목록」, 2003. 공공누리 제1유형(출처표시). <https://www.korean.go.kr/front_eng/down/down_02V.do?etc_seq=70>
+- 쓰임의 가까움: fastText 한국어 단어 벡터, CC BY-SA 3.0. E. Grave, P. Bojanowski, P. Gupta, A. Joulin, T. Mikolov, "Learning Word Vectors for 157 Languages", LREC 2018. <https://fasttext.cc/docs/en/crawl-vectors.html>
+- 고유어의 형태소 분석: AI(Claude)가 나눴습니다. 사전이나 연구 자료가 아닙니다.
 
 ## 바꾼 점
 
-목록의 단어를 모두 쓰되 벡터가 없는 6개는 뺐고, 글자가 같은 말은 하나로 합쳤습니다. 벡터는 활용형을 합치고 공통 성분을 뺀 뒤 정수로 줄였습니다. 0~100 눈금은 이 페이지에서 정한 것입니다.
+- 목록의 단어를 모두 쓰되 벡터가 없는 6개는 뺐고, 글자가 같은 말은 하나로 합쳤습니다.
+- 벡터는 활용형을 합치고 공통 성분을 뺐습니다. '강의'와 '강+의'처럼 다른 말과 글자가 겹치는 단어는 '강의를', '부쳤다'같이 헷갈리지 않는 꼴로만 계산했습니다.
+- 그런 꼴이 없는 '실은, 되게, 온, 내지, 딴'은 잘못 섞인 이웃을 직접 뺐고, '와, 에'는 쓰임 이웃을 정하지 않았습니다.
+- 사전의 문형에서 괄호 속 성분은 뺐습니다.
 
 ## 이용 조건
 
-페이지에 들어 있는 가공한 단어 벡터는 원자료와 같은 CC BY-SA 3.0으로 나눕니다. <https://creativecommons.org/licenses/by-sa/3.0/deed.ko>
+페이지에 들어 있는 가공한 데이터는 CC BY-SA 3.0으로 나눕니다. <https://creativecommons.org/licenses/by-sa/3.0/deed.ko>
